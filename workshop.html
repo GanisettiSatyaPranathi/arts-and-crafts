@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ArtisanNook – Craft Workshops</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    /* === General Styles === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9f7f4;
+      color:  rgba(0, 0, 255, 0.692);
+      line-height: 1.6;
+      background-color: rgba(255, 255, 0, 0.507);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* === Section Title === */
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      margin: 60px 0 15px;
+      color: blue;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-size: 1.1rem;
+      color: blue;
+      margin-bottom: 40px;
+    }
+
+    /* === Filter Buttons === */
+    .workshop-filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .filter-btn {
+      padding: 10px 20px;
+      background: #f0e6dc;
+      color:rgba(0, 0, 255, 0.616);
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: rgba(0, 0, 255, 0.692);
+      color: white;
+    }
+
+    /* === Workshop Grid === */
+    .workshop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+
+    .workshop-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      opacity: 1;
+    }
+
+    .workshop-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.12);
+    }
+
+    .workshop-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .workshop-info {
+      padding: 20px;
+    }
+
+    .workshop-info h3 {
+      font-size: 1.3rem;
+      color:  rgba(0, 0, 255, 0.692);
+      margin-bottom: 8px;
+    }
+
+    .workshop-meta {
+      font-size: 0.9rem;
+      color: #666;
+      margin: 10px 0;
+    }
+
+    .workshop-rating {
+      color: #f5a623;
+      margin-right: 15px;
+    }
+
+    .workshop-price {
+      font-weight: 700;
+      color: rgba(0, 0, 255, 0.692);
+    }
+
+    .btn-workshop {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      background: rgba(0, 0, 255, 0.692);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      margin-top: 15px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn-workshop:hover {
+      background: rgba(0, 0, 255, 0.692);
+    }
+
+    /* === Newsletter === */
+    .newsletter {
+      text-align: center;
+      padding: 50px 20px;
+      background:rgba(0, 0, 255, 0.336);
+      color: white;
+      border-radius: 12px;
+      margin: 40px auto;
+      max-width: 800px;
+    }
+
+    .newsletter h3 {
+      font-size: 1.6rem;
+      margin-bottom: 15px;
+    }
+
+    .newsletter p {
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    .newsletter-form {
+      display: flex;
+      max-width: 500px;
+      margin: 0 auto;
+      gap: 10px;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .newsletter-form button {
+      background: rgba(0, 0, 255, 0.692);
+      color: white;
+      border: none;
+      padding: 0 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .newsletter-form button:hover {
+      background:  rgba(0, 0, 255, 0.26);
+    }
+
+    /* === Responsive === */
+    @media (max-width: 768px) {
+      .section-title {
+        font-size: 1.8rem;
+      }
+      .workshop-grid {
+        grid-template-columns: 1fr;
+      }
+      .newsletter-form {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- === Workshops Section === -->
+    <h2 class="section-title">Learn & Create</h2>
+    <p class="section-subtitle">Join live classes or craft at your own pace with our DIY kits.</p>
+
+    <!-- === Filter Buttons === -->
+    <div class="workshop-filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="painting">Painting</button>
+      <button class="filter-btn" data-filter="candle">Candle Making</button>
+      <button class="filter-btn" data-filter="textile">Textiles</button>
+      <button class="filter-btn" data-filter="jewelry">Jewelry</button>
+    </div>
+
+    <!-- === Workshop Cards === -->
+    <div class="workshop-grid" id="workshopGrid">
+      
+      <!-- Workshop 1: Painting -->
+      <div class="workshop-card" data-category="painting">
+        <img src="coffemug.jpg" alt="Paint Your Own Mug" class="workshop-img">
+        <div class="workshop-info">
+          <h3>Paint Your Own Mug</h3>
+          <div class="workshop-meta">
+            Beginner • 1.5 hours • Kit included
+          </div>
+          <div>
+            <span class="workshop-rating">⭐ 4.9</span> 
+            <span>(42 reviews)</span>
+          </div>
+          <div class="workshop-price">$28</div>
+          <button class="btn-workshop">Book Now</button>
+        </div>
+      </div>
+
+      <!-- Workshop 2: Candle Making -->
+      <div class="workshop-card" data-category="candle">
+        <img src="candle.jpg" alt="Soy Candle Workshop" class="workshop-img">
+        <div class="workshop-info">
+          <h3>DIY Soy Candle Making</h3>
+          <div class="workshop-meta">
+            All Levels • 2 hours • Kit included
+          </div>
+          <div>
+            <span class="workshop-rating">⭐ 4.8</span> 
+            <span>(35 reviews)</span>
+          </div>
+          <div class="workshop-price">$32</div>
+          <button class="btn-workshop">Get Kit + Video</button>
+        </div>
+      </div>
+
+      <!-- Workshop 3: Textile -->
+      <div class="workshop-card" data-category="textile">
+        <img src="wall hanger.jpg" alt="Macramé Workshop" class="workshop-img">
+        <div class="workshop-info">
+          <h3>Beginner Macramé Wall Hanging</h3>
+          <div class="workshop-meta">
+            Beginner • 2 hours • Tools included
+          </div>
+          <div>
+            <span class="workshop-rating">⭐ 5.0</span> 
+            <span>(28 reviews)</span>
+          </div>
+          <div class="workshop-price">$35</div>
+          <button class="btn-workshop">Book Now</button>
+        </div>
+      </div>
+
+      <!-- Workshop 4: Jewelry -->
+      <div class="workshop-card" data-category="jewelry">
+        <img src="beads.jpg" alt="Clay Jewelry Workshop" class="workshop-img">
+        <div class="workshop-info">
+          <h3>Clay Bead Jewelry Making</h3>
+          <div class="workshop-meta">
+            All Levels • 1.5 hours • Kit included
+          </div>
+          <div>
+            <span class="workshop-rating">⭐ 4.7</span> 
+            <span>(19 reviews)</span>
+          </div>
+          <div class="workshop-price">$26</div>
+          <button class="btn-workshop">Get the Kit</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- === Newsletter Signup === -->
+    <div class="newsletter">
+      <h3>🎁 Get a Free Mini-Workshop!</h3>
+      <p>Join our creative community and receive our <strong>Free Hand-Lettering Guide + Video</strong> instantly.</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit">Join Now</button>
+      </form>
+    </div>
+
+  </div>
+
+  <!-- === JavaScript for Filtering Workshops === -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const workshopCards = document.querySelectorAll(".workshop-card");
+
+      filterBtns.forEach((button) => {
+        button.addEventListener("click", () => {
+          // Update active button
+          filterBtns.forEach(btn => btn.classList.remove("active"));
+          button.classList.add("active");
+
+          const filter = button.getAttribute("data-filter");
+
+          // Filter cards
+          workshopCards.forEach((card) => {
+            if (filter === "all" || card.getAttribute("data-category") === filter) {
+              card.style.opacity = "1";
+              card.style.pointerEvents = "auto";
+              card.style.transform = "scale(1)";
+            } else {
+              card.style.opacity = "0";
+              card.style.pointerEvents = "none";
+              card.style.transform = "scale(0.95)";
+              setTimeout(() => {
+                if (card.style.opacity === "0") card.style.display = "none";
+                else card.style.display = "block";
+              }, 300);
+            }
+            setTimeout(() => {
+              card.style.display = filter === "all" || card.getAttribute("data-category") === filter ? "block" : "none";
+            }, 300);
+          });
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

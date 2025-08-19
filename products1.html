@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    .products-section {
+                    max-width: 1200px;
+                    margin: 40px auto 0 auto;
+                    padding: 0 20px;
+                }
+                .products-title {
+                    font-size: 2rem;
+                    font-weight: bold;
+                    color: #333;
+                    margin-bottom: 24px;
+                    text-align: center;
+                    letter-spacing: 0.5px;
+                }
+                .product-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+                    gap: 32px;
+                }
+                .product-card {
+                    background: #fff;
+                    border-radius: 12px;
+                    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+                    padding: 20px;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    transition: box-shadow 0.2s, transform 0.2s;
+                    position: relative;
+                }
+                .product-card:hover {
+                    box-shadow: 0 4px 24px rgba(79,70,229,0.13);
+                    transform: translateY(-4px) scale(1.03);
+                }
+                .product-img {
+                    width: 180px;
+                    height: 180px;
+                    object-fit: cover;
+                    border-radius: 10px;
+                    margin-bottom: 16px;
+                    background: #f3f4f6;
+                }
+                .product-name {
+                    font-size: 1.2rem;
+                    font-weight: 600;
+                    color: #222;
+                    margin-bottom: 8px;
+                    text-align: center;
+                }
+                .product-desc {
+                    font-size: 1rem;
+                    color: #555;
+                    margin-bottom: 10px;
+                    text-align: center;
+                }
+                .product-price {
+                    font-size: 1.1rem;
+                    color: #4f46e5;
+                    font-weight: 600;
+                    margin-bottom: 14px;
+                }
+                .product-actions {
+                    display: flex;
+                    gap: 12px;
+                }
+                .btn-cart, .btn-wishlist {
+                    border: none;
+                    border-radius: 6px;
+                    padding: 8px 16px;
+                    font-size: 1rem;
+                    cursor: pointer;
+                    font-weight: 500;
+                    transition: background 0.2s, color 0.2s, transform 0.2s;
+                }
+                .btn-cart {
+                    background: #4f46e5;
+                    color: #fff;
+                }
+                .btn-cart:hover {
+                    background: #3730a3;
+                    transform: scale(1.07);
+                }
+                .btn-wishlist {
+                    background: #f3f4f6;
+                    color: #e11d48;
+                }
+                .btn-wishlist:hover {
+                    background: #fee2e2;
+                    color: #be123c;
+                    transform: scale(1.07);
+                }
+                .btn-wishlist {
+  background: #f3f4f6;
+  color: #e11d48;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.btn-wishlist:hover {
+  background: #fee2e2;
+  color: #be123c;
+  transform: scale(1.07);
+}
+                </style>
+</head>
+<body>
+    <!-- Products Section -->
+<section class="products-section">
+  <div class="products-title">Featured Products</div>
+  <div class="product-grid" style="grid-template-columns: repeat(4, 1fr);">
+
+    <!-- Product 1: Handmade Tote Bag (Version 1) -->
+    <div class="product-card">
+      <img src="bag2.jpg" alt="Handmade Tote Bag" class="product-img">
+      <div class="product-name">Handmade Tote Bag</div>
+      <div class="product-desc">Eco-friendly, hand-stitched tote bag perfect for daily use. Unique patterns and sturdy design.</div>
+      <div class="product-price">₹149</div>
+      <div class="product-actions">
+        <button class="btn-cart" 
+                data-id="1" 
+                data-name="Handmade Tote Bag" 
+                data-price="499" 
+                data-image="bag2.jpg">
+          🛒 Add to Cart
+        </button>
+        <button class="btn-wishlist" 
+                data-id="1" 
+                data-name="Handmade Tote Bag" 
+                data-price="149" 
+                data-image="bag2.jpg">
+          ♡
+        </button>
+      </div>
+    </div>
+
+    <!-- Product 2: Hand-painted Mug (Version 1) -->
+    <div class="product-card">
+      <img src="coffemug.jpg" alt="Hand-painted Mug" class="product-img">
+      <div class="product-name">Hand-painted Mug</div>
+      <div class="product-desc">Ceramic mug with vibrant hand-painted designs. Microwave safe and perfect for gifting.</div>
+      <div class="product-price">₹99</div>
+      <div class="product-actions">
+        <button class="btn-cart" 
+                data-id="2" 
+                data-name="Hand-painted Mug" 
+                data-price="299" 
+                data-image="coffemug.jpg">
+          🛒 Add to Cart
+        </button>
+        <button class="btn-wishlist" 
+                data-id="2" 
+                data-name="Hand-painted Mug" 
+                data-price="99" 
+                data-image="coffemug.jpg">
+          ♡
+        </button>
+      </div>
+    </div>
+
+    <!-- Product 3: Clay Elephant Idol (Version 1) -->
+    <div class="product-card">
+      <img src="elephant.jpg" alt="Clay Elephant Idol" class="product-img">
+      <div class="product-name">Clay Elephant Idol</div>
+      <div class="product-desc">Artistic clay idol, hand-crafted and painted. Ideal for home decor or gifting.</div>
+      <div class="product-price">₹199</div>
+      <div class="product-actions">
+        <button class="btn-cart" 
+                data-id="3" 
+                data-name="Clay Elephant Idol" 
+                data-price="199" 
+                data-image="elephant.jpg">
+          🛒 Add to Cart
+        </button>
+        <button class="btn-wishlist" 
+                data-id="3" 
+                data-name="Clay Elephant Idol" 
+                data-price="199" 
+                data-image="elephant.jpg">
+          ♡
+        </button>
+      </div>
+    </div>
+
+    <!-- Product 4: Handmade Dreamcatcher (Version 1) -->
+    <div class="product-card">
+      <img src="wall hanger.jpg" alt="Handmade Dreamcatcher" class="product-img">
+      <div class="product-name">Handmade Dreamcatcher</div>
+      <div class="product-desc">Beautifully woven dreamcatcher with feathers and beads. Brings positivity to your space.</div>
+      <div class="product-price">₹99</div>
+      <div class="product-actions">
+        <button class="btn-cart" 
+                data-id="4" 
+                data-name="Handmade Dreamcatcher" 
+                data-price="99" 
+                data-image="wall hanger.jpg">
+          🛒 Add to Cart
+        </button>
+        <button class="btn-wishlist" 
+                data-id="4" 
+                data-name="Handmade Dreamcatcher" 
+                data-price="99" 
+                data-image="wall hanger.jpg">
+          ♡
+        </button>
+      </div>
+    </div>
+
+    <!-- Product 5: Handmade Tote Bag (Version 2) -->
+    <div class="product-card">
+      <img src="bag1.jpg" alt="Handmade Tote Bag" class="product-img">
+      <div class="product-name">Handmade Tote Bag</div>
+      <div class="product-desc">Eco-friendly, hand-stitched tote bag perfect for daily use. Unique patterns and sturdy design.</div>
+      <div class="product-price">₹299</div>
+      <div class="product-actions">
+        <button class="btn-cart" 
+                data-id="1" 
+                data-name="Handmade Tote Bag" 
+                data-price="299" 
+                data-image="bag1.jpg">
+          🛒 Add to Cart
+        </button>
+        <button class="btn-wishlist" 
+                data-id="1" 
+                data-name="Handmade Tote Bag" 
+                data-price="299" 
+                data-image="bag1.jpg">
+          ♡
+        </button>
+      </div>
+    </div>
+
+    <!-- Product 6: Hand-painted Mug (Version 2) -->
+    <div class="product-card">
+      <img src="mug2.jpg" alt="Hand-painted Mug" class="product-img">
+      <div class="product-name">Hand-painted Mug</div>
+      <div class="product-desc">Ceramic mug with vibrant hand-painted designs. Microwave safe and perfect for gifting.</div>
+      <div class="product-price">₹299</div>
+      <div class="product-actions">
+        <button class="btn-cart" 
+                data-id="2" 
+                data-name="Hand-painted Mug" 
+                data-price="149" 
+                data-image="mug2.jpg">
+          🛒 Add to Cart
+        </button>
+        <button class="btn-wishlist" 
+                data-id="2" 
+                data-name="Hand-painted Mug" 
+                data-price="149" 
+                data-image="mug2.jpg">
+          ♡
+        </button>
+      </div>
+    </div>
+
+    <!-- Product 7: Clay Elephant Idol (Version 2) -->
+    <div class="product-card">
+      <img src="elephant2.jpg" alt="Clay Elephant Idol" class="product-img">
+      <div class="product-name">Clay Elephant Idol</div>
+      <div class="product-desc">Artistic clay idol, hand-crafted and painted. Ideal for home decor or gifting.</div>
+      <div class="product-price">₹299</div>
+      <div class="product-actions">
+        <button class="btn-cart" 
+                data-id="3" 
+                data-name="Clay Elephant Idol" 
+                data-price="299" 
+                data-image="elephant2.jpg">
+          🛒 Add to Cart
+        </button>
+        <button class="btn-wishlist" 
+                data-id="3" 
+                data-name="Clay Elephant Idol" 
+                data-price="299" 
+                data-image="elephant2.jpg">
+          ♡
+        </button>
+      </div>
+    </div>
+
+    <!-- Product 8: Handmade Dreamcatcher (Version 2) -->
+    <div class="product-card">
+      <img src="wallhanger2.jpg" alt="Handmade Dreamcatcher" class="product-img">
+      <div class="product-name">Handmade Dreamcatcher</div>
+      <div class="product-desc">Beautifully woven dreamcatcher with feathers and beads. Brings positivity to your space.</div>
+      <div class="product-price">₹169</div>
+      <div class="product-actions">
+        <button class="btn-cart" 
+                data-id="4" 
+                data-name="Handmade Dreamcatcher" 
+                data-price="169" 
+                data-image="wallhanger2.jpg">
+          🛒 Add to Cart
+        </button>
+        <button class="btn-wishlist" 
+                data-id="4" 
+                data-name="Handmade Dreamcatcher" 
+                data-price="169" 
+                data-image="wallhanger2.jpg">
+          ♡
+        </button>
+      </div>
+    </div>
+
+      <!-- Product 9: Handmade Tote Bag (Version 2) -->
+    <div class="product-card">
+      <img src="bag3.jpg" alt="Handmade Tote Bag" class="product-img">
+      <div class="product-name">Handmade Tote Bag</div>
+      <div class="product-desc">Eco-friendly, hand-stitched tote bag perfect for daily use. Unique patterns and sturdy design.</div>
+      <div class="product-price">₹189</div>
+      <div class="product-actions">
+        <button class="btn-cart" 
+                data-id="1" 
+                data-name="Handmade Tote Bag" 
+                data-price="189" 
+                data-image="bag1.jpg">
+          🛒 Add to Cart
+        </button>
+        <button class="btn-wishlist" 
+                data-id="1" 
+                data-name="Handmade Tote Bag" 
+                data-price="189" 
+                data-image="bag1.jpg">
+          ♡
+        </button>
+      </div>
+    </div>
+
+    <!-- Product 10: Hand-painted Mug (Version 2) -->
+    <div class="product-card">
+      <img src="coffemug2.jpg" alt="Hand-painted Mug" class="product-img">
+      <div class="product-name">Hand-painted Mug</div>
+      <div class="product-desc">Ceramic mug with vibrant hand-painted designs. Microwave safe and perfect for gifting.</div>
+      <div class="product-price">₹179</div>
+      <div class="product-actions">
+        <button class="btn-cart" 
+                data-id="2" 
+                data-name="Hand-painted Mug" 
+                data-price="179" 
+                data-image="mug2.jpg">
+          🛒 Add to Cart
+        </button>
+        <button class="btn-wishlist" 
+                data-id="2" 
+                data-name="Hand-painted Mug" 
+                data-price="179" 
+                data-image="mug2.jpg">
+          ♡
+        </button>
+      </div>
+    </div>
+
+    <!-- Product 11: Clay Elephant Idol (Version 2) -->
+    <div class="product-card">
+      <img src="elephant3.jpg" alt="Clay Elephant Idol" class="product-img">
+      <div class="product-name">Clay Elephant Idol</div>
+      <div class="product-desc">Artistic clay idol, hand-crafted and painted. Ideal for home decor or gifting.</div>
+      <div class="product-price">₹259</div>
+      <div class="product-actions">
+        <button class="btn-cart" 
+                data-id="3" 
+                data-name="Clay Elephant Idol" 
+                data-price="259" 
+                data-image="elephant2.jpg">
+          🛒 Add to Cart
+        </button>
+        <button class="btn-wishlist" 
+                data-id="3" 
+                data-name="Clay Elephant Idol" 
+                data-price="259" 
+                data-image="elephant2.jpg">
+          ♡
+        </button>
+      </div>
+    </div>
+
+    <!-- Product 4: Handmade Dreamcatcher (Version 2) -->
+    <div class="product-card">
+      <img src="wallhanger3.jpg" alt="Handmade Dreamcatcher" class="product-img">
+      <div class="product-name">Handmade Dreamcatcher</div>
+      <div class="product-desc">Beautifully woven dreamcatcher with feathers and beads. Brings positivity to your space.</div>
+      <div class="product-price">₹349</div>
+      <div class="product-actions">
+        <button class="btn-cart" 
+                data-id="4" 
+                data-name="Handmade Dreamcatcher" 
+                data-price="349" 
+                data-image="wallhanger2.jpg">
+          🛒 Add to Cart
+        </button>
+        <button class="btn-wishlist" 
+                data-id="4" 
+                data-name="Handmade Dreamcatcher" 
+                data-price="349" 
+                data-image="wallhanger3.jpg">
+          ♡
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  </div>
+
+
+</section>
+<script>
+  // === Show Toast Notification ===
+  function showToast(message, type = "success") {
+    // Remove any existing toast
+    const existing = document.getElementById("cart-toast");
+    if (existing) existing.remove();
+
+    // Create toast element
+    const toast = document.createElement("div");
+    toast.id = "cart-toast";
+    toast.style.cssText = `
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: ${type === "success" ? "#10B981" : "#EF4444"};
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      z-index: 9999;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      max-width: 400px;
+      text-align: center;
+    `;
+    toast.textContent = message;
+
+    document.body.appendChild(toast);
+
+    // Fade in
+    setTimeout(() => {
+      toast.style.opacity = "1";
+    }, 100);
+
+    // Fade out and remove
+    setTimeout(() => {
+      toast.style.opacity = "0";
+      setTimeout(() => {
+        const el = document.getElementById("cart-toast");
+        if (el) el.remove();
+      }, 300);
+    }, 3000);
+  }
+
+  // === Add to Cart Logic ===
+  document.querySelectorAll('.btn-cart').forEach(button => {
+    button.addEventListener('click', function () {
+      const id = this.getAttribute('data-id');
+      const name = this.getAttribute('data-name');
+      const price = parseFloat(this.getAttribute('data-price'));
+      const image = this.getAttribute('data-image');
+
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const existingItem = cart.find(item => item.id === id && item.image === image);
+
+      if (existingItem) {
+        // Increase quantity
+        existingItem.quantity += 1;
+        showToast(`${name} added to cart again! (Qty: ${existingItem.quantity})`);
+      } else {
+        // Add new item
+        cart.push({ id, name, price, image, quantity: 1 });
+        showToast(`${name} added to cart successfully! 🛒`);
+      }
+
+      // Save back to localStorage
+      localStorage.setItem('cart', JSON.stringify(cart));
+    });
+  });
+</script>
+</body>
+</html>

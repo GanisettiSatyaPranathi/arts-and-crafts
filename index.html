@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artistry Hub - Handmade Crafts, Mugs & Clay Idols</title>
+    <meta name="description"
+        content="Discover unique handmade crafts, hand-painted mugs, and artistic clay idols at Artistry Hub. Crafted with love and creativity.">
+</head>
+
+<body style="margin:0; padding:0;">
+    <!-- Navbar -->
+    <nav
+        style="display: flex; justify-content: space-between; align-items: center; padding: 20px; background: #f5f5f5;">
+        <div style="display: flex; align-items: center;">
+            <img src="https://img.icons8.com/color/48/000000/paint-palette.png" alt="Logo"
+                style="height: 48px; margin-right: 10px;">
+            <span style="font-size: 1.8rem; font-weight: bold; color: #333;">Artistry Hub</span>
+        </div>
+        <div style="display: flex; gap: 30px; align-items: center;">
+            <a href="signin.html" class="nav-link signin-link">
+                <span style="font-size:1.2em; vertical-align:middle; margin-right:3px;">&#128274;</span>
+                <span style="vertical-align:middle;">Sign In</span>
+            </a>
+            <a href="workshop.html" class="nav-link nav-hover">
+                <span style="font-size:1.1em; vertical-align:middle; margin-right:3px;">&#127912;</span>
+                <span style="vertical-align:middle;">Workshops</span>
+            </a>
+            <a href="products1.html" class="nav-link nav-hover">
+                <span style="font-size:1.1em; vertical-align:middle; margin-right:3px;">&#128179;</span>
+                <span style="vertical-align:middle;">Products</span>
+            </a>
+            <a href="wishlist.html" class="nav-link nav-hover">
+                <span class="wishlist-icon">❤️</span>
+                <span>Wishlist</span>
+            </a>
+            <a href="carts.html" class="nav-link nav-hover">
+                <span style="font-size:1.1em; vertical-align:middle; margin-right:3px;">&#128722;</span>
+                <span style="vertical-align:middle;">Cart</span>
+            </a>
+             <a href="profile.html" class="nav-link nav-hover">
+                <span style="font-size:1.1em; vertical-align:middle; margin-right:3px;">&#128100;</span>
+                <span style="vertical-align:middle;">Profile</span>
+            </a>
+            <style>
+                nav {
+                    background: linear-gradient(90deg, #f8fafc 0%, #e0e7ff 100%);
+                    font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+                    box-shadow: 0 2px 8px rgba(60, 60, 120, 0.07);
+                }
+
+                .nav-link {
+                    text-decoration: none;
+                    color: #333;
+                    font-weight: 500;
+                    font-size: 1.08rem;
+                    transition: color 0.2s, transform 0.2s;
+                    padding: 6px 12px;
+                    border-radius: 6px;
+                    display: flex;
+                    align-items: center;
+                    gap: 4px;
+                }
+
+                .nav-link:hover,
+                .nav-hover:hover {
+                    background: #e0e7ff;
+                    color: #4f46e5;
+                    transform: scale(1.12);
+                }
+
+                .signin-link:hover {
+                    transform: scale(1.18);
+                    color: #1e293b;
+                    background: #c7d2fe;
+                }
+
+                /* Marquee styles */
+                .custom-marquee {
+                    width: 100vw;
+                    background: rgba(255, 255, 0, 0.507);
+                    color: #1e293b;
+                    font-size: 1.15rem;
+                    font-weight: 600;
+                    padding: 10px 0;
+                    overflow: hidden;
+                    position: relative;
+                    font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+                    letter-spacing: 0.5px;
+                }
+
+                .custom-marquee span {
+                    display: inline-block;
+                    white-space: nowrap;
+                    will-change: transform;
+                    animation: marquee 12s linear infinite;
+                }
+
+                @keyframes marquee {
+                    0% {
+                        transform: translateX(100%);
+                    }
+
+                    100% {
+                        transform: translateX(-100%);
+                    }
+                }
+
+                /* Responsive carousel */
+                #carousel {
+                    width: 100vw;
+                    max-width: 100vw;
+                    min-width: 100vw;
+                    height: auto;
+                    aspect-ratio: 16/6;
+                    margin: 40px 0 0 0;
+                    position: relative;
+                    overflow: hidden;
+                    border-radius: 12px;
+                    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+                    background: #fff;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+
+                .carousel-slide {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    display: none;
+                }
+
+                .carousel-img {
+                    width: 100vw;
+                    max-width: 100vw;
+                    min-width: 100vw;
+                    height: 100%;
+                    object-fit: cover;
+                    border-radius: 12px;
+                }
+
+                .carousel-caption {
+                    position: absolute;
+                    left: 40px;
+                    bottom: 40px;
+                    background: rgba(0, 0, 0, 0.45);
+                    color: #fff;
+                    padding: 18px 32px;
+                    border-radius: 8px;
+                    font-size: 1.6rem;
+                    font-weight: 500;
+                    max-width: 60vw;
+                    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+                    letter-spacing: 0.5px;
+                }
+
+                @media (max-width: 700px) {
+                    .carousel-caption {
+                        font-size: 1.1rem;
+                        left: 10px;
+                        right: 10px;
+                        bottom: 10px;
+                        padding: 10px 16px;
+                        max-width: 90vw;
+                    }
+                }
+
+                @media (min-width: 600px) {
+                    #carousel {
+                        width: 100vw;
+                        max-width: 100vw;
+                        min-width: 100vw;
+                        aspect-ratio: 16/6;
+                        height: auto;
+                    }
+
+                    .carousel-img {
+                        width: 100vw;
+                        max-width: 100vw;
+                        min-width: 100vw;
+                        height: 100%;
+                    }
+                }
+
+                body {
+                    overflow-x: hidden;
+                }
+
+                /* Product grid styles */
+                .products-section {
+                    max-width: 1200px;
+                    margin: 40px auto 0 auto;
+                    padding: 0 20px;
+                }
+
+                .products-title {
+                    font-size: 2rem;
+                    font-weight: bold;
+                    color: #333;
+                    margin-bottom: 24px;
+                    text-align: center;
+                    letter-spacing: 0.5px;
+                }
+
+                .product-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+                    gap: 32px;
+                }
+
+                .product-card {
+                    background: #fff;
+                    border-radius: 12px;
+                    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+                    padding: 20px;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    transition: box-shadow 0.2s, transform 0.2s;
+                    position: relative;
+                }
+
+                .product-card:hover {
+                    box-shadow: 0 4px 24px rgba(79, 70, 229, 0.13);
+                    transform: translateY(-4px) scale(1.03);
+                }
+
+                .product-img {
+                    width: 180px;
+                    height: 180px;
+                    object-fit: cover;
+                    border-radius: 10px;
+                    margin-bottom: 16px;
+                    background: #f3f4f6;
+                }
+
+                .product-name {
+                    font-size: 1.2rem;
+                    font-weight: 600;
+                    color: #222;
+                    margin-bottom: 8px;
+                    text-align: center;
+                }
+
+                .product-desc {
+                    font-size: 1rem;
+                    color: #555;
+                    margin-bottom: 10px;
+                    text-align: center;
+                }
+
+                /* .product-price {
+                    font-size: 1.1rem;
+                    color: #4f46e5;
+                    font-weight: 600;
+                    margin-bottom: 14px;
+                } */
+                /* .product-actions {
+                    display: flex;
+                    gap: 12px;
+                } */
+                .btn-cart,
+                .btn-wishlist {
+                    border: none;
+                    border-radius: 6px;
+                    padding: 8px 16px;
+                    font-size: 1rem;
+                    cursor: pointer;
+                    font-weight: 500;
+                    transition: background 0.2s, color 0.2s, transform 0.2s;
+                }
+
+                .btn-cart {
+                    background: #4f46e5;
+                    color: #fff;
+                }
+
+                .btn-cart:hover {
+                    background: #3730a3;
+                    transform: scale(1.07);
+                }
+
+                .btn-wishlist {
+                    background: #f3f4f6;
+                    color: #e11d48;
+                }
+
+                .btn-wishlist:hover {
+                    background: #fee2e2;
+                    color: #be123c;
+                    transform: scale(1.07);
+                }
+
+                /* Footer styles */
+                footer {
+                    background: linear-gradient(90deg, #e0e7ff 0%, #f8fafc 100%);
+                    color: #333;
+                    font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+                    padding: 32px 0 16px 0;
+                    text-align: center;
+                    margin-top: 60px;
+                    border-top: 1px solid #e5e7eb;
+                }
+
+                .footer-links {
+                    margin-bottom: 12px;
+                }
+
+                .footer-links a {
+                    color: #4f46e5;
+                    text-decoration: none;
+                    margin: 0 12px;
+                    font-weight: 500;
+                    transition: color 0.2s;
+                }
+
+                .footer-links a:hover {
+                    color: #1e293b;
+                    text-decoration: underline;
+                }
+
+                .footer-social {
+                    margin-bottom: 10px;
+                }
+
+                .footer-social a {
+                    margin: 0 8px;
+                    color: #64748b;
+                    font-size: 1.3rem;
+                    vertical-align: middle;
+                    transition: color 0.2s;
+                }
+
+                .footer-social a:hover {
+                    color: #4f46e5;
+                }
+
+                .footer-copy {
+                    font-size: 0.98rem;
+                    color: #64748b;
+                }
+            </style>
+        </div>
+    </nav>
+
+    <!-- Marquee -->
+    <div class="custom-marquee">
+        <span>🎉 First order will get up to 50% off! &nbsp;|&nbsp; Hurry, limited time offer! &nbsp;|&nbsp; Shop now at
+            Artistry Hub! 🎨</span>
+    </div>
+    </div>
+    <div class="custom-marquee">
+
+
+        <!-- Carousel -->
+        <div id="carousel">
+            <div class="carousel-slide" style="display: block;">
+                <img src="cloth.jpg" class="carousel-img" alt="Handmade Crafts">
+                <div class="carousel-caption">Discover Unique <b>Handmade Crafts</b> – Crafted with Love &amp;
+                    Creativity</div>
+            </div>
+            <div class="carousel-slide">
+                <img src="mug.jpg" class="carousel-img" alt="Hand-painted Mugs">
+                <div class="carousel-caption">Sip in Style with <b>Hand-painted Mugs</b> – Every Mug Tells a Story</div>
+            </div>
+            <div class="carousel-slide">
+                <img src="weaving.jpg" class="carousel-img" alt="Artistic Idols">
+                <div class="carousel-caption">Bring Home <b>Artistic Idols</b> – Celebrate Culture &amp; Spirituality
+                </div>
+            </div>
+            <button id="prev"
+                style="position: absolute; top: 50%; left: 10px; transform: translateY(-50%); background: rgba(255,255,255,0.7); border: none; border-radius: 50%; width: 36px; height: 36px; font-size: 1.5rem; cursor: pointer;">&#8592;</button>
+            <button id="next"
+                style="position: absolute; top: 50%; right: 10px; transform: translateY(-50%); background: rgba(255,255,255,0.7); border: none; border-radius: 50%; width: 36px; height: 36px; font-size: 1.5rem; cursor: pointer;">&#8594;</button>
+        </div>
+
+        <!-- Products Section -->
+        <section class="products-section">
+            <div class="products-title">Featured Products</div>
+            <div class="product-grid" style="grid-template-columns: repeat(4, 1fr);">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <img src="bags.jpg" alt="Handmade Tote Bag" class="product-img">
+                    <div class="product-name">Handmade Tote Bag</div>
+                    <div class="product-desc">Eco-friendly, hand-stitched tote bag perfect for daily use. Unique
+                        patterns and sturdy design.</div>
+
+                </div>
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <img src="mugs.jpg" alt="Hand-painted Mug" class="product-img">
+                    <div class="product-name">Hand-painted Mug</div>
+                    <div class="product-desc">Ceramic mug with vibrant hand-painted designs. Microwave safe and perfect
+                        for gifting.</div>
+
+                </div>
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <img src="elephant.jpg" alt="Clay Elephant Idol" class="product-img">
+                    <div class="product-name">Clay Elephant Idol</div>
+                    <div class="product-desc">Artistic clay idol, hand-crafted and painted. Ideal for home decor or
+                        gifting.</div>
+
+                </div>
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <img src="wall hanger.jpg" alt="Handmade Dreamcatcher" class="product-img">
+                    <div class="product-name">Handmade Dreamcatcher</div>
+                    <div class="product-desc">Beautifully woven dreamcatcher with feathers and beads. Brings positivity
+                        to your space.</div>
+
+                </div>
+        </section>
+    </div>
+
+    </div>
+    </div>
+    </section>
+
+    <section class="location-section" style="max-width: 1000px; margin: 60px auto; padding: 20px;">
+  <h2 style="text-align: center; color: #5d4037; margin-bottom: 20px;">Find Us</h2>
+  <p style="text-align: center; color: #555; margin-bottom: 30px;">
+    Visit our studio or contact us for workshops and custom orders.
+  </p>
+
+  <!-- Google Map Embed -->
+  <div class="map-container">
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3769.516900078376!2d72.83109997483106!3d19.07598395193084!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c97f346063bf%3A0x956c5d8c5d4c5d8c!2sMumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+      width="100%" 
+      height="400" 
+      style="border:0; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);"
+      allowfullscreen="" 
+      loading="lazy" 
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+
+  <!-- Optional: Address Info -->
+  <div style="text-align: center; margin-top: 20px; color: #444;">
+    <p><strong>ArtisanNook Studio</strong><br>
+    123 Craft Lane, Bandra West<br>
+    Mumbai, Maharashtra 400050, India</p>
+    <p>📞 +91 98765 43210 | ✉️ hello@artisannook.com</p>
+  </div>
+</section>
+
+    <footer>
+        <div class="footer-links">
+            <!-- Footer links removed as requested -->
+        </div>
+        <div class="footer-social"></div>
+        <a href="#" title="Instagram" aria-label="Instagram"></a>
+        <img src="https://img.icons8.com/ios-filled/24/4f46e5/instagram-new.png" alt="Instagram"
+            style="vertical-align:middle;">
+        </a>
+        <a href="#" title="Facebook" aria-label="Facebook"></a>
+        <img src="https://img.icons8.com/ios-filled/24/4f46e5/facebook-new.png" alt="Facebook"
+            style="vertical-align:middle;">
+        </a>
+        <a href="#" title="Twitter" aria-label="Twitter"></a>
+        <img src="https://img.icons8.com/ios-filled/24/4f46e5/twitter.png" alt="Twitter" style="vertical-align:middle;">
+        </a>
+        <a href="#" title="WhatsApp" aria-label="WhatsApp"></a>
+        <img src="https://img.icons8.com/ios-filled/24/4f46e5/whatsapp.png" alt="WhatsApp"
+            style="vertical-align:middle;">
+        </a>
+        </div>
+        <div class="footer-copy">
+            &copy; 2025 Artistry Hub. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        const slides = document.querySelectorAll('.carousel-slide');
+        let current = 0;
+
+        function showSlide(idx) {
+            slides.forEach((slide, i) => slide.style.display = i === idx ? 'block' : 'none');
+        }
+
+        document.getElementById('prev').onclick = function () {
+            current = (current - 1 + slides.length) % slides.length;
+            showSlide(current);
+        };
+        document.getElementById('next').onclick = function () {
+            current = (current + 1) % slides.length;
+            showSlide(current);
+        };
+
+        // Auto-slide
+        setInterval(() => {
+            current = (current + 1) % slides.length;
+            showSlide(current);
+        }, 3500);
+
+        showSlide(current);
+    </script>
+</body>
+
+</html>
